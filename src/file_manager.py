@@ -1,2 +1,17 @@
+import os
+
 class FileManager:
-    pass
+    BOOKS_FILE = "books.txt"
+    MEMBERS_FILE = "members.txt"
+    LOANS_FILE = "loans.txt"
+
+    def __init__(self):
+        src_dir = os.path.dirname(os.path.abspath(__file__))
+        self.data_dir = os.path.join(src_dir, "..", "data")
+
+    def ensure_files(self):
+        os.makedirs(self.data_dir, exist_ok=True)
+        for name in (self.BOOKS_FILE, self.MEMBERS_FILE, self.LOANS_FILE):
+            path = os.path.join(self.data_dir,name)
+            if not os.path.exists(path):
+                open(path, "w", encoding="utf-8").close()
