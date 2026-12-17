@@ -15,3 +15,14 @@ class FileManager:
             path = os.path.join(self.data_dir,name)
             if not os.path.exists(path):
                 open(path, "w", encoding="utf-8").close()
+
+    def read_lines(self, filename):
+        path = os.path.join(self.data_dir, filename)
+        with open(path, "r", encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        return [line for line in lines if line.strip()]
+
+    def write_lines(self, filename, lines):
+        path = os.path.join(self.data_dir, filename)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines))
