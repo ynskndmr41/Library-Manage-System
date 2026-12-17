@@ -26,3 +26,11 @@ class FileManager:
         path = os.path.join(self.data_dir, filename)
         with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))
+
+    def next_id(self, lines):
+        if not lines:
+            return 1
+        ids = []
+        for line in lines:
+            ids.append(int(line.split("|")[0]))
+        return max(ids) + 1
