@@ -1,4 +1,5 @@
 import os
+from loan import Loan
 
 class FileManager:
     BOOKS_FILE = "books.txt"
@@ -34,3 +35,15 @@ class FileManager:
         for line in lines:
             ids.append(int(line.split("|")[0]))
         return max(ids) + 1
+
+    def load_loans(self):
+        loans = []
+        for line in self.read_lines(self.LOANS_FILE):
+            loans.append(Loan.from_line(line))
+        return loans
+
+    def save_loans(self, loans):
+        lines = []
+        for loan in loans:
+            lines.append(loan.to_line())
+        self.write_lines(self.LOANS_FILE, lines)
