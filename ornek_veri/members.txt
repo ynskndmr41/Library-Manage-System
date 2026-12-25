@@ -1,6 +1,0 @@
-1|Ali Örnek|05000000001
-2|Ayşe Örnek|05000000002
-3|Deniz Örnek|05000000003
-4|Ece Örnek|05000000004
-5|Mert Örnek|05000000005
-6|Zeynep Örnek|05000000006
