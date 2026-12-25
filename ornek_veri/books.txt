@@ -1,0 +1,10 @@
+1|Kürk Mantolu Madonna|Sabahattin Ali|9780000000019|Roman|3|2
+2|Suç ve Ceza|Fyodor Dostoyevski|9780000000026|Roman|1|0
+3|Çalıkuşu|Reşat Nuri Güntekin|9780000000033|Roman|2|1
+4|Küçük Prens|Antoine de Saint-Exupéry|9780000000040|Çocuk|3|2
+5|1984|George Orwell|9780000000057|Roman|2|1
+6|Beyaz Diş|Jack London|9780000000064|Macera|2|1
+7|Nutuk|Mustafa Kemal Atatürk|9780000000071|Tarih|2|2
+8|Şeker Portakalı|José Mauro de Vasconcelos|9780000000088|Roman|2|2
+9|Simyacı|Paulo Coelho|9780000000095|Roman|3|3
+10|Sefiller|Victor Hugo|9780000000101|Roman|1|1
