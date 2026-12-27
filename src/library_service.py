@@ -1,5 +1,8 @@
 """İş mantığı katmanı: tüm iş kuralları burada."""
 
+from datetime import date, timedelta
+
+from loan import Loan
 from models import Book, Member
 
 MAX_ACTIVE_LOANS = 3
@@ -15,6 +18,18 @@ class LibraryService:
         for field in fields:
             if "|" in field:
                 raise ValueError("Alanlarda | karakteri kullanılamaz.")
+
+    def _find_book(self, books, book_id):
+        for book in books:
+            if book.book_id == book_id:
+                return book
+        return None
+
+    def _find_member(self, members, member_id):
+        for member in members:
+            if member.member_id == member_id:
+                return member
+        return None
 
     # ===== Kitap / Üye işlemleri =====
     def add_book(self, title, author, isbn, category, copies):
@@ -61,11 +76,49 @@ class LibraryService:
         return self.fm.load_members()
 
     # ===== Ödünç / İade işlemleri =====
-    def lend_book(self, member_id, book_id):
-        pass
+    def lend_book(self, member_id, book_id, today=None):
+        if today is None:
+            today = date.today()
+
+        members = self.fm.load_members()
+        books = self.fm.load_books()
+        loans = self.fm.load_loans()
+
+        member = self._find_member(members, member_id)
+        if member is None:
+            raise ValueError("Üye bulunamadı.")
+        book = self._find_book(books, book_id)
+        if book is None:
+            raise ValueError("Kitap bulunamadı.")
+        if not book.is_available():
+            raise ValueError("Bu kitabın mevcut nüshası yok.")
+        
+        active_loans = []
+        for loan in loans:
+            if loan.member_id == member_id and loan.status == "AKTIF":
+                active_loans.append(loan)
+
+        if len(active_loans) >= MAX_ACTIVE_LOANS:
+            raise ValueError(f"Üyenin en fazla {MAX_ACTIVE_LOANS} aktif ödüncü olabilir.")
+        for loan in active_loans:
+            if loan.is_overdue(today):
+                raise ValueError("Üyenin gecikmiş kitabı var, yeni kitap verilemez.")
+            if loan.book_id == book_id:
+                raise ValueError("Üye bu kitabın bir nüshasını zaten almış.")
+        
+        loan_id = self.fm.next_id(self.fm.read_lines(self.fm.LOANS_FILE))
+        due_date = today + timedelta(days=LOAN_DAYS)
+        new_loan = Loan(loan_id, member_id, book_id,
+                        today.isoformat(), due_date.isoformat())
+        loans.append(new_loan)
+        book.available_copies -= 1
+
+        self.fm.save_loans(loans)
+        self.fm.save_books(books)
+        return new_loan
 
     def get_loans(self):
-        pass
+        return self.fm.load_loans()
 
     def return_book(self, loan_id):
         pass

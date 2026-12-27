@@ -59,7 +59,21 @@ class MenuController:
 
     # ===== Ödünç / İade (Yunus) =====
     def lend_book(self):
-        print("Bu özellik henüz yapılmadı.")
+        print("--- Ödünç Ver ---")
+        try:
+            member_id = int(input("Üye ID: "))
+            book_id = int(input("Kitap ID: "))
+        except ValueError:
+            print("Hata: ID sayı olmalıdır.")
+            return
+        
+        try:
+            loan = self.service.lend_book(member_id, book_id)
+        except ValueError as e:
+            print(f"Hata: {e}")
+            return
+        
+        print(f"Kitap ödünç verildi. Teslim tarihi: {loan.due_date}")
 
     def list_loans(self):
         print("Bu özellik henüz yapılmadı.")
