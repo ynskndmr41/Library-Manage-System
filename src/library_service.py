@@ -120,5 +120,31 @@ class LibraryService:
     def get_loans(self):
         return self.fm.load_loans()
 
-    def return_book(self, loan_id):
-        pass
+    def return_book(self, loan_id, today=None):
+        if today is None:
+            today = date.today()
+
+        loans = self.fm.load_loans()
+        books = self.fm.load_books()
+
+        loan = None
+        for item in loans:
+            if item.loan_id == loan_id:
+                loan = item
+        if loan is None:
+            raise ValueError("Ödünç kaydı bulunamadı.")
+        if loan.status != "AKTIF":
+            raise ValueError("Bu kitap zaten iade edilmiş.")
+
+        fine = loan.calculate_fine(today, DAILY_FINE)
+        loan.return_date = today.isoformat()
+        loan.status = "IADE"
+        loan.fine = fine
+
+        book = self._find_book(books, loan.book_id)
+        if book is not None:
+            book.available_copies += 1
+
+        self.fm.save_loans(loans)
+        self.fm.save_books(books)
+        return loan
