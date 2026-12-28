@@ -1,5 +1,5 @@
 class MenuController:
-    def __init__(self,service):
+    def __init__(self, service):
         self.service = service
 
     def show_menu(self):
@@ -41,7 +41,7 @@ class MenuController:
             else:
                 print("Geçersiz seçim, lütfen 1-9 arasında bir sayı girin.")
 
-    # ==== Kitap / Üye Kısımı (Rabia) ====
+    # ===== Kitap / Üye (Furkan) =====
     def add_book(self):
         print("Bu özellik henüz yapılmadı.")
 
@@ -59,10 +59,41 @@ class MenuController:
 
     # ===== Ödünç / İade (Yunus) =====
     def lend_book(self):
-        print("Bu özellik henüz yapılmadı.")
+        print("--- Ödünç Ver ---")
+        try:
+            member_id = int(input("Üye ID: "))
+            book_id = int(input("Kitap ID: "))
+        except ValueError:
+            print("Hata: ID sayı olmalıdır.")
+            return
+
+        try:
+            loan = self.service.lend_book(member_id, book_id)
+        except ValueError as e:
+            print(f"Hata: {e}")
+            return
+
+        print(f"Kitap ödünç verildi. Ödünç ID: {loan.loan_id}, teslim tarihi: {loan.due_date}")
 
     def list_loans(self):
         print("Bu özellik henüz yapılmadı.")
 
     def return_book(self):
-        print("Bu özellik henüz yapılmadı.")
+        print("--- İade Al ---")
+        try:
+            loan_id = int(input("Ödünç ID: "))
+        except ValueError:
+            print("Hata: ID sayı olmalıdır.")
+            return
+
+        try:
+            loan = self.service.return_book(loan_id)
+        except ValueError as e:
+            print(f"Hata: {e}")
+            return
+
+        print("Kitap iade alındı.")
+        if loan.fine > 0:
+            print(f"Gecikme cezası: {loan.fine:.2f} TL")
+        else:
+            print("Gecikme yok, ceza yok.")

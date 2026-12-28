@@ -1,5 +1,6 @@
 import os
 from loan import Loan
+from models import Book, Member
 
 class FileManager:
     BOOKS_FILE = "books.txt"
@@ -47,3 +48,28 @@ class FileManager:
         for loan in loans:
             lines.append(loan.to_line())
         self.write_lines(self.LOANS_FILE, lines)
+
+    def load_books(self):
+        books = []
+        for line in self.read_lines(self.BOOKS_FILE):
+            books.append(Book.from_line(line))
+        return books
+
+    def save_books(self, books):
+        lines = []
+        for book in books:
+            lines.append(book.to_line())
+        self.write_lines(self.BOOKS_FILE, lines)
+
+    def load_members(self):
+        members = []
+        for line in self.read_lines(self.MEMBERS_FILE):
+            members.append(Member.from_line(line))
+        return members
+    
+    def save_members(self, members):
+        lines = []
+        for member in members:
+            lines.append(member.to_line())
+        self.write_lines(self.MEMBERS_FILE, lines)
+        
