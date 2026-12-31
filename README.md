@@ -28,12 +28,15 @@ Uygulama ilk çalıştığında `data/` klasörünü ve boş veri dosyalarını 
 
 ### Örnek veriyle denemek
 
-`ornek_veri/` klasöründe 10 kitap ve 6 üyelik hazır veri bulunur. Denemek için kopyala:
+`ornek_veri/` klasöründe 10 kitap, 6 üye ve 9 ödünç kaydı hazır veri bulunur. Denemek için kopyala:
 
 ```bash
 cp ornek_veri/books.txt data/books.txt
 cp ornek_veri/members.txt data/members.txt
+cp ornek_veri/loans.txt data/loans.txt
 ```
+
+`loans.txt` gecikmiş ve limiti dolmuş örnek ödünçleri içerir. Böylece "üyenin gecikmiş kitabı var", "en fazla 3 aktif ödünç" ve gecikme cezası senaryoları denenebilir.
 
 `data/` klasörü `.gitignore` içindedir, gerçek veriler repoya girmez.
 
