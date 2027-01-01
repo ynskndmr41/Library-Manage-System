@@ -43,6 +43,7 @@ class MenuController:
 
     # ===== Kitap / Üye (Furkan) =====
 
+
     def add_book(self):
         ad = input("Kitap adı: ")
         yazar = input("Yazar: ")
@@ -51,10 +52,16 @@ class MenuController:
 
         try:
             adet = int(input("Kitap adedi: "))
+        except ValueError:
+            print("Hata: Kitap adedi sayı olmalıdır.")
+            return
+
+        try:
             self.service.add_book(ad, yazar, isbn, kategori, adet)
             print("Kitap başarıyla eklendi.")
         except ValueError as e:
             print(f"Hata: {e}")
+
 
     def list_books(self):
         kitaplar = self.service.get_books()
